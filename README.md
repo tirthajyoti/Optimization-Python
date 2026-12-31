@@ -11,13 +11,31 @@
 
 ---
 
-## Requirements
+## Requirements and reproducibility
 
-* Python 3+
-* scipy (`pip install scipy`)
-* numpy (`pip install numpy`)
-* PuLP (`pip install pulp`)
-* CVXPY (`pip install cvxpy`)
+Use Python 3.12 or 3.13. The original eight notebooks and bundled datasets run without external data services. PuLP 4.x uses the platform-independent HiGHS Python solver binding; CVXPY uses Clarabel. The historical Excel files use the calamine reader.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter notebook
+```
+
+Run the notebooks from the repository root, where the `Data/` folder is available. The historic diet and portfolio examples illustrate mathematical optimization, not dietary recommendations or current investment advice.
+
+## Regression testing
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pip check
+python -m pytest -q
+python scripts/run_notebooks.py
+```
+
+GitHub Actions runs numerical checks and executes all eight notebooks in fresh kernels on Python 3.12 and 3.13, uploading executed notebooks as CI artifacts. Generated artifacts and solver LP files are ignored by Git.
+
+See [MODERNIZATION_REPORT.md](MODERNIZATION_REPORT.md) for modernization details and validation scope.
 
 ---
 
