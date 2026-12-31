@@ -1,0 +1,12 @@
+# Python 3.11/3.12. The diet workbooks use .xls, requiring xlrd.
+# PuLP and CVXPY may need a compatible solver installed for specific examples.
+# Portfolio_optimization.ipynb uses removed pandas as_matrix(); migrate to to_numpy().
+notebook
+ipykernel
+numpy
+pandas
+matplotlib
+scipy
+pulp
+cvxpy
+xlrd
