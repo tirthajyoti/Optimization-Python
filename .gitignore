@@ -102,3 +102,7 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Generated optimization and notebook artifacts
+*.lp
+artifacts/
